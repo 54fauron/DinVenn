@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import {
   api,
+  legalConfig,
   locale,
   message,
   t,
@@ -207,7 +208,7 @@ export function MyAccount({
     profile?.display_name ||
     session.user.user_metadata?.display_name ||
     t("Lokal venn");
-  const support = process.env.EXPO_PUBLIC_SUPPORT_EMAIL?.trim();
+  const support = legalConfig.email.trim();
   const supportReady = !!support && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(support);
   useEffect(() => {
     if (!editing) {

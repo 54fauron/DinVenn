@@ -1,6 +1,11 @@
 // Interface text only: business names and user-authored content are never translated.
 export type Language = "nb" | "en";
 const english: Record<string, string> = {
+  "Når du oppretter konto, godtar du vilkårene. Les også hvordan vi behandler personopplysninger.":
+    "By creating an account, you accept the terms. Read how we process personal information too.",
+  Informasjon: "Information",
+  Personvern: "Privacy",
+  Kontakt: "Contact",
   "Ost på rømmen": "Cheese on the run",
   "Fang osten under klokka. Lytt til to pip; et ekstra skvikk betyr at du venter et halvt slag til.":
     "Catch the cheese under the bell. Listen for two beeps; an extra squeak means waiting another half beat.",

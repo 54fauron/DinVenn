@@ -1,3 +1,4 @@
+import { LegalLinks, RegistrationLegal } from "./LegalLinks";
 import { BusinessLocations } from "./BusinessLocations";
 import { ReviewsPanel } from "./ReviewsPanel";
 import { ThemePicker, useTheme } from "./ThemePicker";
@@ -182,6 +183,7 @@ function Auth({
             }
           />
         )}
+        {!recovery && mode === "register" && <RegistrationLegal />}
         <button type="submit">
           {recovery
             ? t("Lagre passord")
@@ -1509,7 +1511,10 @@ function App() {
           </div>
         )}
       </main>
-      <footer>{t("DinVenn ♥ Heia de lokale.")}</footer>
+      <footer>
+        <LegalLinks />
+        <p>{t("DinVenn ♥ Heia de lokale.")}</p>
+      </footer>
     </>
   );
 }

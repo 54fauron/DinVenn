@@ -163,3 +163,12 @@ Nye nettlesertester på desktop og mobilvisning dekker automatisk adresseoppslag
 - Fjernet vipping og skalering som løftet figuren. Ost, skygge, mål og nedslått klokke bruker samme bordnivå; klokka tegnes foran fanget ost.
 - Typesjekk og forbrukerens produksjonsbygg bestått. To fokuserte nettlesertester på mobil og PC bekrefter SVG-figurene, fravær av emojier/prikker, konstant bordkontakt og ingen JavaScript-feil. Begge variantene visuelt kontrollert på skjermbilder.
 - Ingen endringer i lyd, poeng eller database; ingen SQL-oppgradering kreves.
+
+
+### 2026-12-04 – personvern, vilkår og kontakt
+
+- Felles offentlig konfigurasjon med brukerbekreftede roller og kontaktadresse. Kontakt-side på norsk/engelsk for begge domener, lenker uten innlogging og e-post for hjelp, innsyn og manuell kontosletting. Ingen meldinger sendes automatisk.
+- Personvern- og vilkårsutkast i felles kilde, med lokal HTML-forhåndsvisning. Ubekreftet identitet, region og rutiner hindrer publisering som gjeldende dokumenter; bygg avviser fortsatt provisorisk tekst. Offentlige uferdige dokumentsider viser bare klargjøringsmelding og kontaktlenke, og er merket noindex. Ingen nye sporingsskript eller databaseslettinger.
+- Kartleggingen omfatter konto, favoritter, anmeldelser, bedriftsdata, koder/spill, lokal lagring, kartleverandører, skolepostkasse og drift. Registrert virksomhetsnavn, eventuell org.nr/adresse, region, leverandørgjennomgang og konkrete sletterutiner er fortsatt ikke bekreftet. Ingen påstand om ferdig juridisk etterlevelse.
+- 71 kjerne-/databasetester og typesjekk bestått. 42 forbruker-nettlesertester bestått (full 66-sekunders rytmeflyt utelatt fordi den ikke ble endret), pluss to nye kontaktlenketester. To portaltester bestått. 17 native regresjonstester bestått ved omkjøring; første samtidige kjøring feilet i en eksisterende karttest. Fire fokuserte juridiske nettlesertester bestod på nytt etter retting av logobanen.
+- Begge produksjonsbygg bestått. Kontaktlayout visuelt kontrollert i mobil mørk modus; etter oppdaget feil logobane bekrefter testene at bildet faktisk lastes. Veiledning og offisielle kilder i docs/legal/klargjoring.md.

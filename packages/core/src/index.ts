@@ -1,3 +1,4 @@
+export { legalConfig, policiesReady, legalPath } from "./legal-config.ts";
 import { t } from "./i18n.ts";
 import type { Database } from "./database.types";
 export type { Database } from "./database.types";

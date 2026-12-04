@@ -1,3 +1,4 @@
+import { LegalLinks, RegistrationLegal } from "./LegalLinks";
 import { PracticeGames } from "./PracticeGames";
 import { DealGame } from "./DealGame";
 import { MyAccount } from "./MyAccount";
@@ -487,6 +488,7 @@ function AppBody() {
                       }
                     />
                   )}
+                  {authMode === "register" && <RegistrationLegal />}
                   <Button
                     title={
                       authMode === "login"
@@ -686,6 +688,7 @@ function AppBody() {
               />
             </>
           )}
+          <LegalLinks />
         </ScrollView>
       )}
       <View style={s.tabs}>

@@ -350,12 +350,7 @@ anmeldelser av bedrifter som ikke lenger er godkjent. Redigering er tilgjengelig
 når bedriften er godkjent, gjennom eksisterende anmeldelsesfunksjon og ordfilter.
 Forfatteren kan slette egne anmeldelser, og administrator kan moderere alle. Anonym visning beholdes.
 
-Den offentlige kontaktadressen konfigureres med `EXPO_PUBLIC_SUPPORT_EMAIL` ved
-bygging. Når den er satt, viser Hjelp og personvern knapper som åpner e-postklienten
-for støtte/problemrapportering og forespørsel om kontosletting. Brukeren må sende
-meldingen selv; det slettes ikke automatisk data. Uten en konfigurert adresse
-skjules disse knappene. Denne kontoinformasjonen erstatter ikke en fullstendig
-personvernerklæring for offentlig drift.
+Kontaktinformasjon og juridisk publiseringsstatus styres felles i `packages/core/src/legal-config.ts`. Offentlig Kontakt-side finnes på `/kontakt/` og `/en/contact/` på begge nettsidene. E-postknappene sender ikke automatisk meldinger; kontosletting håndteres manuelt av administrator. Personvern og vilkår er foreløpig utkast, og blir ikke presentert som gjeldende avtaler før nødvendige fakta og rutiner er bekreftet. Kjør `npm run legal:preview` for å lese utkastene. Se [klargjøringsguiden](docs/legal/klargjoring.md) for region, avtaler, sletterutiner og videre publisering.
 
 
 ## Sletting av egne anmeldelser og bedriftssvar

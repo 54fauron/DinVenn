@@ -1,3 +1,4 @@
+import { legalPlugin } from "../../scripts/legal-pages.mjs";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
@@ -6,6 +7,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      legalPlugin(),
       {
         name: "native-images",
         enforce: "pre",
@@ -78,9 +80,6 @@ export default defineConfig(({ mode }) => {
     },
     define: {
       global: "globalThis",
-      "process.env.EXPO_PUBLIC_SUPPORT_EMAIL": JSON.stringify(
-        env.EXPO_PUBLIC_SUPPORT_EMAIL || "",
-      ),
       "process.env.EXPO_PUBLIC_SUPABASE_URL": JSON.stringify(
         env.EXPO_PUBLIC_SUPABASE_URL || env.VITE_SUPABASE_URL || "",
       ),
