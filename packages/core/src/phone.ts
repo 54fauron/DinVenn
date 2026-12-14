@@ -18,12 +18,12 @@ export function phoneError(error: unknown) {
     return "Sjekk internettforbindelsen og prøv igjen.";
   if (code === "auth/captcha-check-failed")
     return "Sikkerhetskontrollen må gjøres på nytt. Prøv igjen.";
-  if (
-    code === "auth/billing-not-enabled" ||
-    code === "auth/operation-not-allowed" ||
-    code === "auth/unauthorized-domain"
-  )
-    return "SMS-innlogging er ikke aktivert ennå. Prøv igjen senere.";
+  if (code === "auth/billing-not-enabled")
+    return "Firebase krever aktiv fakturering (Blaze) for å sende ekte SMS. Kontakt DinVenn.";
+  if (code === "auth/operation-not-allowed")
+    return "Telefoninnlogging er deaktivert i Firebase, eller SMS til Norge er ikke tillatt. Kontakt DinVenn.";
+  if (code === "auth/unauthorized-domain")
+    return "Denne nettadressen er ikke godkjent for telefoninnlogging i Firebase. Kontakt DinVenn.";
   if (typeof code === "string" && code.startsWith("auth/"))
     return "Kunne ikke bekrefte nummeret. Prøv igjen.";
   return error instanceof Error

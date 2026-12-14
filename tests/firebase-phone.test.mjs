@@ -244,3 +244,15 @@ test("feil origin, manglende konfigurasjon og metode stenges uten kontooperasjon
     405,
   );
 });
+
+test("oppsettsfeil skiller mellom fakturering, telefonleverandør og domene", () => {
+  assert.match(phoneError({ code: "auth/billing-not-enabled" }), /Blaze/);
+  assert.match(
+    phoneError({ code: "auth/operation-not-allowed" }),
+    /deaktivert/,
+  );
+  assert.match(
+    phoneError({ code: "auth/unauthorized-domain" }),
+    /nettadressen/,
+  );
+});

@@ -1,6 +1,12 @@
 // Interface text only: business names and user-authored content are never translated.
 export type Language = "nb" | "en";
 const english: Record<string, string> = {
+  "Firebase krever aktiv fakturering (Blaze) for å sende ekte SMS. Kontakt DinVenn.":
+    "Firebase requires active billing (Blaze) to send real SMS messages. Contact DinVenn.",
+  "Telefoninnlogging er deaktivert i Firebase, eller SMS til Norge er ikke tillatt. Kontakt DinVenn.":
+    "Phone sign-in is disabled in Firebase, or SMS to Norway is not allowed. Contact DinVenn.",
+  "Denne nettadressen er ikke godkjent for telefoninnlogging i Firebase. Kontakt DinVenn.":
+    "This web address is not authorised for phone sign-in in Firebase. Contact DinVenn.",
   "Logg inn med SMS": "Sign in with SMS",
   "Bekreft telefonnummer": "Verify phone number",
   Telefonnummer: "Phone number",
