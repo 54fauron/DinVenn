@@ -1,5 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
+  outputDir: "test-results/consumer",
   testDir: "./tests/consumer",
   use: { baseURL: "http://127.0.0.1:5178", trace: "retain-on-failure" },
   projects: [

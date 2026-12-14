@@ -31,3 +31,7 @@ enable_confirmations = true
 double_confirm_changes = true
 [experimental]
 stack = true
+
+# Endpointen verifiserer selv Firebase JWT og valgfri eksisterende Supabase-økt.
+[functions.firebase-phone-auth]
+verify_jwt = false

@@ -19,7 +19,8 @@ test("kontakt er offentlig, men ubekreftede juridiske utkast blir ikke publisert
   const draft = renderLegal("privacy", "nb", { preview: true });
   assert.match(draft, /UTKAST/);
   assert.match(draft, /OpenStreetMap/);
-  assert.match(draft, /ikke bekreftet ennå/);
+  assert.ok(draft.includes(legalConfig.databaseRegion || "ikke bekreftet ennå"));
+  assert.match(draft, /Firebase/);
   assert.throws(
     () =>
       renderLegal("privacy", "nb", {

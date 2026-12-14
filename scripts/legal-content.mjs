@@ -101,7 +101,7 @@ export function sections(page, lang, c) {
           ],
           [
             "Young users and changes",
-            "Use a display name you are comfortable sharing. Do not put private addresses or sensitive information in reviews. The pilot does not offer paid subscriptions, purchases or SMS login through the app. Age restrictions for a business or event still apply. We will explain material changes to how your information is used; this notice is information, not a blanket consent to optional tracking.",
+            "Use a display name you are comfortable sharing. Do not put private addresses or sensitive information in reviews. The pilot does not offer paid subscriptions or purchases. SMS login with Firebase is being prepared and is not activated yet. Before activation, this notice must explain Google/Firebase processing of phone numbers, SMS delivery, reCAPTCHA, international transfers, retention and account linking. Age restrictions for a business or event still apply. We will explain material changes to how your information is used; this notice is information, not a blanket consent to optional tracking.",
           ],
         ]
       : [
@@ -147,7 +147,7 @@ export function sections(page, lang, c) {
           ],
           [
             "Unge brukere og endringer",
-            "Velg et visningsnavn du er komfortabel med å dele. Ikke legg private adresser eller sensitive opplysninger i anmeldelser. Piloten tilbyr ikke betalte abonnementer, kjøp eller SMS-innlogging i appen. Aldersgrenser hos bedrifter og arrangementer gjelder fortsatt. Vesentlige endringer i bruken av opplysninger skal forklares. Denne erklæringen er informasjon, ikke et generelt samtykke til valgfri sporing.",
+            "Velg et visningsnavn du er komfortabel med å dele. Ikke legg private adresser eller sensitive opplysninger i anmeldelser. Piloten tilbyr ikke betalte abonnementer eller kjøp. SMS-innlogging med Firebase klargjøres og er ikke aktivert ennå. Før aktivering må erklæringen beskrive Google/Firebase sin behandling av telefonnummer, SMS-levering, reCAPTCHA, overføringer utenfor EØS, lagringstider og kontokobling. Aldersgrenser hos bedrifter og arrangementer gjelder fortsatt. Vesentlige endringer i bruken av opplysninger skal forklares. Denne erklæringen er informasjon, ikke et generelt samtykke til valgfri sporing.",
           ],
         ];
   if (page === "terms")

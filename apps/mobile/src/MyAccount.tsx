@@ -1,8 +1,11 @@
+import PhoneSignIn from "./PhoneSignIn";
+import { phoneAuthEnabled } from "@dinvenn/core/src/firebase-config";
 import { DeleteReviewButton } from "./DeleteReviewButton";
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Linking,
+  Platform,
   Pressable,
   Text,
   TextInput,
@@ -253,6 +256,13 @@ export function MyAccount({
         <Text style={ui.h1}>{t("Min side")}</Text>
         <Text style={ui.muted}>{t("Små fordeler. Dine favorittsteder.")}</Text>
       </View>
+      {phoneAuthEnabled &&
+        Platform.OS === "web" &&
+        !session.user.app_metadata?.dinvenn_firebase && (
+          <View style={ui.card}>
+            <PhoneSignIn db={db} link />
+          </View>
+        )}
       <View style={styles.profile}>
         <View style={styles.row}>
           <View style={styles.avatar}>
@@ -266,7 +276,9 @@ export function MyAccount({
           </View>
         </View>
         <Text style={ui.muted} selectable>
-          {session.user.email || session.user.phone}
+          {session.user.phone
+            ? `+${session.user.phone.replace(/^\+/, "")}`
+            : session.user.email}
         </Text>
         {!editing ? (
           <Action

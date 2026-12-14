@@ -1,5 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
+  outputDir: "test-results/portal",
   testDir: "./tests/browser",
   fullyParallel: true,
   use: {

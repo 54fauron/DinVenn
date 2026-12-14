@@ -1,6 +1,72 @@
 // Interface text only: business names and user-authored content are never translated.
 export type Language = "nb" | "en";
 const english: Record<string, string> = {
+  "Logg inn med SMS": "Sign in with SMS",
+  "Bekreft telefonnummer": "Verify phone number",
+  Telefonnummer: "Phone number",
+  "SMS-kode": "SMS code",
+  "Send SMS-kode": "Send SMS code",
+  "Bekreft kode": "Verify code",
+  "Send ny kode": "Send a new code",
+  "Endre telefonnummer": "Change phone number",
+  "Til SMS-innlogging": "Back to SMS sign-in",
+  "Har allerede konto med e-post": "I already have an email account",
+  "Koble nummeret til kontoen din. Favoritter, anmeldelser og QR-koder beholdes.":
+    "Link your number to your account. Your favourites, reviews and QR codes will be kept.",
+  "Ny her? Kontoen opprettes første gang du bekrefter nummeret.":
+    "New here? Your account is created when you first verify your number.",
+  "Jeg godtar at Google behandler telefonnummeret for bekreftelse og forebygging av misbruk. Jeg mottar en SMS med innloggingskode.":
+    "I agree to Google processing my phone number for verification and abuse prevention. I will receive an SMS sign-in code.",
+  "Har du konto fra før? Logg inn med e-post først og koble telefonnummeret på Min side for å beholde innholdet ditt.":
+    "Already have an account? Sign in with email first, then link your phone number on My account to keep your content.",
+  "Skriv et norsk telefonnummer med åtte sifre.":
+    "Enter a Norwegian phone number with eight digits.",
+  "Koden er feil. Prøv igjen.": "The code is incorrect. Please try again.",
+  "Koden er utløpt. Be om en ny SMS.":
+    "The code has expired. Request a new SMS.",
+  "For mange forsøk. Vent litt før du prøver igjen.":
+    "Too many attempts. Wait a while before trying again.",
+  "Sjekk internettforbindelsen og prøv igjen.":
+    "Check your internet connection and try again.",
+  "Sikkerhetskontrollen må gjøres på nytt. Prøv igjen.":
+    "Please repeat the security check and try again.",
+  "SMS-innlogging er ikke aktivert ennå. Prøv igjen senere.":
+    "SMS sign-in is not enabled yet. Please try again later.",
+  "Kunne ikke bekrefte nummeret. Prøv igjen.":
+    "Could not verify your number. Please try again.",
+  "Godta telefonbekreftelsen før du fortsetter.":
+    "Agree to phone verification before continuing.",
+  "Vi har sendt en kode til telefonen din.":
+    "We have sent a code to your phone.",
+  "Skriv den sekssifrede koden fra SMS-en.":
+    "Enter the six-digit code from the SMS.",
+  "Be om en ny SMS.": "Request a new SMS.",
+  "Logg inn på den eksisterende kontoen på nytt.":
+    "Sign in to your existing account again.",
+  "SMS-innlogging er ikke ferdig satt opp. Prøv igjen senere.":
+    "SMS sign-in setup is not finished. Please try again later.",
+  "Kunne ikke logge inn. Prøv igjen.": "Could not sign in. Please try again.",
+  "Bekreft nummeret på nytt.": "Verify your number again.",
+  "Nummeret er allerede koblet til en annen konto.":
+    "This number is already linked to another account.",
+  "Kontoen har allerede et annet telefonnummer. Kontakt DinVenn for å endre det.":
+    "This account already has another phone number. Contact DinVenn to change it.",
+  "Denne bekreftelsen er brukt. Bekreft nummeret på nytt.":
+    "This verification has been used. Verify your number again.",
+  "Nummeret kan ikke kobles til denne kontoen. Det kan allerede være i bruk.":
+    "This number cannot be linked to this account. It may already be in use.",
+  "Kunne ikke åpne kontoen. Prøv igjen.":
+    "Could not open the account. Please try again.",
+  "Telefonnummeret er endret. Kontakt DinVenn for å bekrefte kontoen.":
+    "The phone number has changed. Contact DinVenn to verify the account.",
+  "Skriv navnet ditt (maks 80 tegn).": "Enter your name (up to 80 characters).",
+  "Kunne ikke opprette kontoen. Hvis du har konto fra før, logg inn med e-post og koble nummeret på Min side.":
+    "Could not create the account. If you already have an account, sign in with email and link your number on My account.",
+  "Kontoen er ikke tilgjengelig.": "The account is unavailable.",
+  "Denne kontoen krever ekstra sikkerhet. Bruk den eksisterende innloggingen.":
+    "This account requires additional security. Use your existing sign-in method.",
+  "Bekreft telefonnummeret ditt på Min side før du henter en vennepris.":
+    "Verify your phone number on My account before claiming an offer.",
   "Når du oppretter konto, godtar du vilkårene. Les også hvordan vi behandler personopplysninger.":
     "By creating an account, you accept the terms. Read how we process personal information too.",
   Informasjon: "Information",

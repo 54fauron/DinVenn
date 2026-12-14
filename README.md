@@ -382,3 +382,7 @@ klient-API-et for å beskytte anonym forfatteridentitet.
 Spillene er fjernet. Innloggede brukere henter en personlig QR-kode direkte fra tilbudet. Bruksgrenser, utløp, tilgang og engangsinnløsning håndheves fortsatt i databasen.
 
 For eksisterende database: kjør hele `supabase/upgrade-remove-games.sql` én gang. Den fjerner spillkravet, spillfunksjoner og gamle spillrunder, og beholder kontoer, tilbud og QR-koder. Ikke kjør setup.sql på en eksisterende database. Tidligere spillmigrasjoner beholdes som versjonshistorikk; nye databaser kjører også fjerningsmigrasjonen til slutt.
+
+## SMS med Firebase
+
+SMS er klargjort for nettsidene/PWA-en med Firebase og eksisterende Supabase-kontoer. Se [oppsett, test og aktivering](docs/firebase-sms.md). Standard innlogging og telefonkravet endres først etter en vellykket SMS-test.

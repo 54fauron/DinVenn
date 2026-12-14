@@ -1,3 +1,5 @@
+Oppdatert 14. desember 2026: Supabase-regionen er bekreftet med prosjekt-API-et: `eu-central-1` (Frankfurt). Firebase SMS klargjøres; Google/Firebase, reCAPTCHA og telefonbehandling må tas med i gjennomgangen før generell aktivering. Se `docs/firebase-sms.md`.
+
 Oppdatert 14. desember 2026: Spillene og lagrede spillrunder er fjernet med `upgrade-remove-games.sql`. Utkastene beskriver nå direkte uthenting.
 
 # Klargjøring av personvern, vilkår og kontakt
@@ -11,7 +13,7 @@ Bekreftet av brukeren:
 - Teknisk kontakt: Ronny Faune.
 - Offentlig kontaktadresse: 54fauron@stud.akademiet.no.
 
-Det er ikke bekreftet hva det registrerte virksomhetsnavnet/organisasjonsnummeret er, hvilken offentlig postadresse som eventuelt skal brukes, hvilken Supabase-region prosjektet bruker, leverandør-/e-postavtalene eller konkrete slettefrister. Daglig leder er en rolle; hun er ikke automatisk personlig behandlingsansvarlig i stedet for virksomheten.
+Det er ikke bekreftet hva det registrerte virksomhetsnavnet/organisasjonsnummeret er, hvilken offentlig postadresse som eventuelt skal brukes, leverandør-/e-postavtalene eller konkrete slettefrister. Daglig leder er en rolle; hun er ikke automatisk personlig behandlingsansvarlig i stedet for virksomheten.
 
 ## Se gjennom utkastene
 

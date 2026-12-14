@@ -79,6 +79,9 @@ export default defineConfig(({ mode }) => {
       ],
     },
     define: {
+      __DINVENN_SMS_ENABLED__: JSON.stringify(
+        env.VITE_FIREBASE_PHONE_ENABLED === "true",
+      ),
       global: "globalThis",
       "process.env.EXPO_PUBLIC_SUPABASE_URL": JSON.stringify(
         env.EXPO_PUBLIC_SUPABASE_URL || env.VITE_SUPABASE_URL || "",

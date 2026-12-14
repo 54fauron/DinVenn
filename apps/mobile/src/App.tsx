@@ -1,3 +1,5 @@
+import PhoneSignIn from "./PhoneSignIn";
+import { phoneAuthEnabled } from "@dinvenn/core/src/firebase-config";
 import { LegalLinks, RegistrationLegal } from "./LegalLinks";
 import { MyAccount } from "./MyAccount";
 import { Reviews } from "./Reviews";
@@ -101,6 +103,8 @@ function AppBody() {
   const theme = useTheme();
   useLanguage();
   const [session, setSession] = useState<Session | null>(null);
+  const [emailLogin, setEmailLogin] = useState(false);
+  const smsEnabled = Platform.OS === "web" && phoneAuthEnabled;
   const [profile, setProfile] = useState<Profile | null>(null);
   const currentUser = useRef<string | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -451,136 +455,161 @@ function AppBody() {
                 />
               ) : (
                 <View style={s.card}>
-                  {authMode === "register" && (
-                    <Input
-                      label={t("Navnet ditt")}
-                      value={name}
-                      onChangeText={setName}
-                      autoComplete="name"
-                    />
+                  {smsEnabled && (
+                    <>
+                      <PhoneSignIn
+                        db={client!}
+                        onDone={() => setTab("Utforsk")}
+                      />
+                      <Button
+                        quiet
+                        title={t(
+                          emailLogin
+                            ? "Til SMS-innlogging"
+                            : "Har allerede konto med e-post",
+                        )}
+                        onPress={() => setEmailLogin(!emailLogin)}
+                      />
+                    </>
                   )}
-                  <Input
-                    label={t("E-post")}
-                    value={email}
-                    onChangeText={setEmail}
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    autoComplete="email"
-                  />
-                  {authMode !== "reset" && (
-                    <Input
-                      label={t("Passord (minst 8 tegn)")}
-                      value={password}
-                      onChangeText={setPassword}
-                      secureTextEntry
-                      autoCapitalize="none"
-                      autoComplete={
-                        authMode === "register"
-                          ? "new-password"
-                          : "current-password"
-                      }
-                    />
-                  )}
-                  {authMode === "register" && <RegistrationLegal />}
-                  <Button
-                    title={
-                      authMode === "login"
-                        ? t("Logg inn")
-                        : authMode === "register"
-                          ? t("Opprett konto")
-                          : t("Send tilbakestillingslenke")
-                    }
-                    disabled={busy}
-                    onPress={() =>
-                      void run(async () => {
-                        if (!email.trim())
-                          throw new Error(t("Skriv e-postadressen din."));
-                        const portal = process.env.EXPO_PUBLIC_PORTAL_URL;
-                        if (authMode === "login") {
-                          check(
-                            await client!.auth.signInWithPassword({
-                              email: email.trim(),
-                              password,
-                            }),
-                          );
-                          setPassword("");
-                          setTab("Utforsk");
-                        } else if (authMode === "register") {
-                          if (password.length < 8 || !name.trim())
-                            throw new Error(
-                              t("Skriv navn og et passord på minst 8 tegn."),
-                            );
-                          if (!portal)
-                            throw new Error(
-                              t(
-                                "Sett EXPO_PUBLIC_PORTAL_URL for e-postbekreftelse.",
-                              ),
-                            );
-                          check(
-                            await client!.auth.signUp({
-                              email: email.trim(),
-                              password,
-                              options: {
-                                data: { display_name: name.trim() },
-                                emailRedirectTo:
-                                  Platform.OS === "web"
-                                    ? window.location.origin
-                                    : portal,
-                              },
-                            }),
-                          );
-                          setPassword("");
-                          setNotice(
-                            t(
-                              "Sjekk e-posten og bekreft kontoen. Deretter kan du logge inn her.",
-                            ),
-                          );
-                        } else {
-                          if (!portal)
-                            throw new Error(
-                              t(
-                                "Sett EXPO_PUBLIC_PORTAL_URL for passordtilbakestilling.",
-                              ),
-                            );
-                          check(
-                            await client!.auth.resetPasswordForEmail(
-                              email.trim(),
-                              { redirectTo: portal + "/?recovery=1" },
-                            ),
-                          );
-                          setNotice(
-                            t(
-                              "Hvis kontoen finnes, får du en e-post. Velg nytt passord i nettleseren, og logg deretter inn her.",
-                            ),
-                          );
+                  {(!smsEnabled || emailLogin) && (
+                    <>
+                      {authMode === "register" && (
+                        <Input
+                          label={t("Navnet ditt")}
+                          value={name}
+                          onChangeText={setName}
+                          autoComplete="name"
+                        />
+                      )}
+                      <Input
+                        label={t("E-post")}
+                        value={email}
+                        onChangeText={setEmail}
+                        keyboardType="email-address"
+                        autoCapitalize="none"
+                        autoComplete="email"
+                      />
+                      {authMode !== "reset" && (
+                        <Input
+                          label={t("Passord (minst 8 tegn)")}
+                          value={password}
+                          onChangeText={setPassword}
+                          secureTextEntry
+                          autoCapitalize="none"
+                          autoComplete={
+                            authMode === "register"
+                              ? "new-password"
+                              : "current-password"
+                          }
+                        />
+                      )}
+                      {authMode === "register" && <RegistrationLegal />}
+                      <Button
+                        title={
+                          authMode === "login"
+                            ? t("Logg inn")
+                            : authMode === "register"
+                              ? t("Opprett konto")
+                              : t("Send tilbakestillingslenke")
                         }
-                      })
-                    }
-                  />
-                  <Button
-                    title={
-                      authMode === "register"
-                        ? t("Til innlogging")
-                        : t("Opprett en konto")
-                    }
-                    quiet
-                    onPress={() =>
-                      setAuthMode(
-                        authMode === "register" ? "login" : "register",
-                      )
-                    }
-                  />
-                  <Button
-                    title={
-                      authMode === "reset"
-                        ? t("Til innlogging")
-                        : t("Glemt passord?")
-                    }
-                    quiet
-                    onPress={() =>
-                      setAuthMode(authMode === "reset" ? "login" : "reset")
-                    }
-                  />
+                        disabled={busy}
+                        onPress={() =>
+                          void run(async () => {
+                            if (!email.trim())
+                              throw new Error(t("Skriv e-postadressen din."));
+                            const portal = process.env.EXPO_PUBLIC_PORTAL_URL;
+                            if (authMode === "login") {
+                              check(
+                                await client!.auth.signInWithPassword({
+                                  email: email.trim(),
+                                  password,
+                                }),
+                              );
+                              setPassword("");
+                              setTab("Utforsk");
+                            } else if (authMode === "register") {
+                              if (password.length < 8 || !name.trim())
+                                throw new Error(
+                                  t(
+                                    "Skriv navn og et passord på minst 8 tegn.",
+                                  ),
+                                );
+                              if (!portal)
+                                throw new Error(
+                                  t(
+                                    "Sett EXPO_PUBLIC_PORTAL_URL for e-postbekreftelse.",
+                                  ),
+                                );
+                              check(
+                                await client!.auth.signUp({
+                                  email: email.trim(),
+                                  password,
+                                  options: {
+                                    data: { display_name: name.trim() },
+                                    emailRedirectTo:
+                                      Platform.OS === "web"
+                                        ? window.location.origin
+                                        : portal,
+                                  },
+                                }),
+                              );
+                              setPassword("");
+                              setNotice(
+                                t(
+                                  "Sjekk e-posten og bekreft kontoen. Deretter kan du logge inn her.",
+                                ),
+                              );
+                            } else {
+                              if (!portal)
+                                throw new Error(
+                                  t(
+                                    "Sett EXPO_PUBLIC_PORTAL_URL for passordtilbakestilling.",
+                                  ),
+                                );
+                              check(
+                                await client!.auth.resetPasswordForEmail(
+                                  email.trim(),
+                                  { redirectTo: portal + "/?recovery=1" },
+                                ),
+                              );
+                              setNotice(
+                                t(
+                                  "Hvis kontoen finnes, får du en e-post. Velg nytt passord i nettleseren, og logg deretter inn her.",
+                                ),
+                              );
+                            }
+                          })
+                        }
+                      />
+                      {!smsEnabled && (
+                        <Button
+                          title={
+                            authMode === "register"
+                              ? t("Til innlogging")
+                              : t("Opprett en konto")
+                          }
+                          quiet
+                          onPress={() =>
+                            setAuthMode(
+                              authMode === "register" ? "login" : "register",
+                            )
+                          }
+                        />
+                      )}
+                      <Button
+                        title={
+                          authMode === "reset"
+                            ? t("Til innlogging")
+                            : t("Glemt passord?")
+                        }
+                        quiet
+                        onPress={() =>
+                          setAuthMode(authMode === "reset" ? "login" : "reset")
+                        }
+                      />
+                    </>
+                  )}
                 </View>
               )}
               {!session && <LanguageSettings />}

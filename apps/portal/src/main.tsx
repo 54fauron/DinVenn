@@ -1,3 +1,5 @@
+import { PhoneAuth } from "@dinvenn/core/src/PhoneAuth";
+import { phoneAuthEnabled } from "@dinvenn/core/src/firebase-config";
 import { LegalLinks, RegistrationLegal } from "./LegalLinks";
 import { BusinessLocations } from "./BusinessLocations";
 import { ReviewsPanel } from "./ReviewsPanel";
@@ -91,6 +93,7 @@ function Auth({
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [notice, setNotice] = useState("");
+  const [emailLogin, setEmailLogin] = useState(false);
   return (
     <section className="auth card">
       <span className="eyebrow">{t("LOKALT ER FINT")}</span>
@@ -109,101 +112,123 @@ function Auth({
           "Velkommen til bedriftsportalen. Gi folk en god grunn til å besøke nettopp dere.",
         )}{" "}
       </p>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          void run(async () => {
-            setNotice("");
-            if (recovery) {
-              check(await db.auth.updateUser({ password }));
-              setNotice(
-                t("Passordet er endret. Du kan også logge inn i mobilappen."),
-              );
-              done();
-            } else if (mode === "login")
-              check(await db.auth.signInWithPassword({ email, password }));
-            else if (mode === "register") {
-              check(
-                await db.auth.signUp({
-                  email,
-                  password,
-                  options: {
-                    data: { display_name: name },
-                    emailRedirectTo: location.origin,
-                  },
-                }),
-              );
-              setNotice(
-                t(
-                  "Sjekk e-posten din for å bekrefte kontoen. Deretter kan du logge inn.",
-                ),
-              );
-            } else {
-              check(
-                await db.auth.resetPasswordForEmail(email, {
-                  redirectTo: location.origin + "/?recovery=1",
-                }),
-              );
-              setNotice(t("Hvis kontoen finnes, får du en lenke på e-post."));
-            }
-          });
-        }}
-      >
-        {!recovery && mode === "register" && (
-          <Field
-            label={t("Navnet ditt")}
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            autoComplete="name"
-          />
-        )}
-        {!recovery && (
-          <Field
-            label={t("E-post")}
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            autoComplete="email"
-          />
-        )}
-        {(recovery || mode !== "reset") && (
-          <Field
-            label={t("Passord (minst 8 tegn)")}
-            type="password"
-            minLength={8}
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete={
-              mode === "login" && !recovery
-                ? "current-password"
-                : "new-password"
-            }
-          />
-        )}
-        {!recovery && mode === "register" && <RegistrationLegal />}
-        <button type="submit">
-          {recovery
-            ? t("Lagre passord")
-            : mode === "login"
-              ? t("Logg inn")
-              : mode === "register"
-                ? t("Opprett konto")
-                : t("Send tilbakestillingslenke")}
-        </button>
-      </form>
-      {!recovery && (
-        <div className="actions">
+      {phoneAuthEnabled && !recovery && (
+        <>
+          <PhoneAuth db={db} />
           <button
             className="quiet"
-            onClick={() => setMode(mode === "register" ? "login" : "register")}
+            type="button"
+            onClick={() => setEmailLogin(!emailLogin)}
           >
-            {mode === "register"
-              ? t("Til innlogging")
-              : t("Ny her? Opprett konto")}
+            {t(
+              emailLogin
+                ? "Til SMS-innlogging"
+                : "Har allerede konto med e-post",
+            )}
           </button>
+        </>
+      )}
+      {(!phoneAuthEnabled || recovery || emailLogin) && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void run(async () => {
+              setNotice("");
+              if (recovery) {
+                check(await db.auth.updateUser({ password }));
+                setNotice(
+                  t("Passordet er endret. Du kan også logge inn i mobilappen."),
+                );
+                done();
+              } else if (mode === "login")
+                check(await db.auth.signInWithPassword({ email, password }));
+              else if (mode === "register") {
+                check(
+                  await db.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                      data: { display_name: name },
+                      emailRedirectTo: location.origin,
+                    },
+                  }),
+                );
+                setNotice(
+                  t(
+                    "Sjekk e-posten din for å bekrefte kontoen. Deretter kan du logge inn.",
+                  ),
+                );
+              } else {
+                check(
+                  await db.auth.resetPasswordForEmail(email, {
+                    redirectTo: location.origin + "/?recovery=1",
+                  }),
+                );
+                setNotice(t("Hvis kontoen finnes, får du en lenke på e-post."));
+              }
+            });
+          }}
+        >
+          {!recovery && mode === "register" && (
+            <Field
+              label={t("Navnet ditt")}
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              autoComplete="name"
+            />
+          )}
+          {!recovery && (
+            <Field
+              label={t("E-post")}
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+            />
+          )}
+          {(recovery || mode !== "reset") && (
+            <Field
+              label={t("Passord (minst 8 tegn)")}
+              type="password"
+              minLength={8}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete={
+                mode === "login" && !recovery
+                  ? "current-password"
+                  : "new-password"
+              }
+            />
+          )}
+          {!recovery && mode === "register" && <RegistrationLegal />}
+          <button type="submit">
+            {recovery
+              ? t("Lagre passord")
+              : mode === "login"
+                ? t("Logg inn")
+                : mode === "register"
+                  ? t("Opprett konto")
+                  : t("Send tilbakestillingslenke")}
+          </button>
+        </form>
+      )}
+      {!recovery && (!phoneAuthEnabled || emailLogin) && (
+        <div className="actions">
+          {!phoneAuthEnabled && (
+            <button
+              className="quiet"
+              onClick={() =>
+                setMode(mode === "register" ? "login" : "register")
+              }
+            >
+              {mode === "register"
+                ? t("Til innlogging")
+                : t("Ny her? Opprett konto")}
+            </button>
+          )}
           <button
             className="quiet"
             onClick={() => setMode(mode === "reset" ? "login" : "reset")}
@@ -1087,6 +1112,14 @@ function App() {
       </header>
       <main aria-busy={busy}>
         {!inlineAuthMessages && feedback}
+        {phoneAuthEnabled &&
+          session &&
+          !recovery &&
+          !session.user.app_metadata?.dinvenn_firebase && (
+            <section className="card auth">
+              <PhoneAuth db={db!} link />
+            </section>
+          )}
         {busy && <p role="status">{t("Jobber …")}</p>}
         {!configured ? (
           <section className="card auth">

@@ -9,7 +9,7 @@ test("Pilotens migrasjoner og tilgangsregler i PostgreSQL (PGlite, mock av Supab
     await db.exec(`
  create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
  create schema auth; create schema storage; create schema extensions;
- create table auth.users(id uuid primary key, email text, raw_user_meta_data jsonb default '{}');
+ create table auth.users(id uuid primary key, email text, raw_user_meta_data jsonb default '{}', raw_app_meta_data jsonb default '{}', phone text unique, phone_confirmed_at timestamptz);
  create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true),'')::uuid $$;
  -- Test-only random bytes shim. Production uses pgcrypto, never this function.
  create function extensions.gen_random_bytes(n int) returns bytea language sql volatile as $$
@@ -2087,6 +2087,155 @@ test("Pilotens migrasjoner og tilgangsregler i PostgreSQL (PGlite, mock av Supab
             business.id,
           ]),
         );
+      },
+    );
+    await t.test(
+      "Firebase-telefonkravet håndheves på serveren og gamle koder beholdes",
+      async () => {
+        await assert.rejects(
+          as("user", () =>
+            query("select firebase_account_id('din-venn','uid')"),
+          ),
+          /permission denied/,
+        );
+        await assert.rejects(
+          as("user", () => query("select consume_firebase_token('hash')")),
+          /permission denied/,
+        );
+        await assert.rejects(
+          as("admin", () =>
+            query(
+              "update private.phone_auth_settings set required_for_claim=true",
+            ),
+          ),
+          /permission denied/,
+        );
+        assert.equal(
+          (
+            await as("user", () => query("select has_verified_phone() as ok"))
+          )[0].ok,
+          false,
+        );
+        await query(
+          "update private.phone_auth_settings set required_for_claim=true",
+        );
+        const d = (
+          await as("owner", () =>
+            query(
+              "insert into deals(business_id,title,discount_type,discount_value,status) values($1,'SMS-test','percent',10,'active') returning id",
+              [business.id],
+            ),
+          )
+        )[0];
+        await assert.rejects(
+          as("user", () => query("select claim_deal($1)", [d.id])),
+          /Bekreft telefonnummeret/,
+        );
+        await query("update auth.users set raw_user_meta_data=$1 where id=$2", [
+          {
+            dinvenn_firebase: {
+              project: "din-venn",
+              uid: "forged",
+              phone: "+4791234567",
+            },
+          },
+          ids.user,
+        ]);
+        assert.equal(
+          (
+            await as("user", () => query("select has_verified_phone() as ok"))
+          )[0].ok,
+          false,
+        );
+        const metadata = {
+          dinvenn_firebase: {
+            project: "din-venn",
+            uid: "verified-uid",
+            phone: "+4791234567",
+          },
+        };
+        await query(
+          "update auth.users set phone='4791234567',phone_confirmed_at=now(),raw_app_meta_data=$1 where id=$2",
+          [metadata, ids.user],
+        );
+        await as(
+          null,
+          () =>
+            query(
+              "select register_firebase_identity($1,'verified-uid','+4791234567')",
+              [ids.user],
+            ),
+          "service_role",
+        );
+        assert.equal(
+          (
+            await as("user", () => query("select has_verified_phone() as ok"))
+          )[0].ok,
+          true,
+        );
+        assert.equal(
+          (
+            await as(
+              null,
+              () =>
+                query(
+                  "select register_firebase_identity($1,'verified-uid','+4791234567') as ok",
+                  [ids.other],
+                ),
+              "service_role",
+            )
+          )[0].ok,
+          false,
+        );
+        await assert.rejects(
+          query("update auth.users set phone='4791234567' where id=$1", [
+            ids.other,
+          ]),
+          /unique/,
+        );
+        const r = (
+          await as("user", () => query("select (claim_deal($1)).*", [d.id]))
+        )[0];
+        assert.ok(r.token);
+        await as("owner", () => query("select redeem_deal($1)", [r.token]));
+        await assert.rejects(
+          as("user", () => query("select claim_deal($1)", [d.id])),
+          /allerede brukt/,
+        );
+        await query("update auth.users set raw_app_meta_data=$1 where id=$2", [
+          {
+            dinvenn_firebase: {
+              ...metadata.dinvenn_firebase,
+              project: "another-project",
+            },
+          },
+          ids.user,
+        ]);
+        assert.equal(
+          (
+            await as("user", () => query("select has_verified_phone() as ok"))
+          )[0].ok,
+          false,
+        );
+        await query(
+          "update private.phone_auth_settings set required_for_claim=false",
+        );
+        const first = (
+          await as(
+            null,
+            () => query("select consume_firebase_token('test-token') as ok"),
+            "service_role",
+          )
+        )[0].ok;
+        const second = (
+          await as(
+            null,
+            () => query("select consume_firebase_token('test-token') as ok"),
+            "service_role",
+          )
+        )[0].ok;
+        assert.equal(first, true);
+        assert.equal(second, false);
       },
     );
   } finally {

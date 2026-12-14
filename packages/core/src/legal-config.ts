@@ -9,7 +9,7 @@ export const legalConfig = {
   manager: "Josefine Meløy",
   technicalContact: "Ronny Faune",
   email: "54fauron@stud.akademiet.no",
-  databaseRegion: "", // Must be read from the project settings, never inferred from the URL.
+  databaseRegion: "eu-central-1 (Frankfurt)", // Bekreftet via Supabase projects list 14.12.2026.
   identityConfirmed: false,
   processorsReviewed: false,
   retentionReviewed: false,
