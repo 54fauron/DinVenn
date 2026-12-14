@@ -377,65 +377,8 @@ Begge operasjoner skjer i avgrensede databasefunksjoner med kontroll av den
 innloggede brukeren. Rå lesing og sletting fra `reviews` er fortsatt sperret i
 klient-API-et for å beskytte anonym forfatteridentitet.
 
-## Spill for å hente en vennepris
+## Direkte uthenting av tilbud
 
-For nyeste spillversjon: kjør `supabase/upgrade-cheese-rhythm.sql` én gang i Supabase SQL Editor etter `upgrade-burger-sliding.sql`. Ikke kjør setup.sql på en eksisterende database.
+Spillene er fjernet. Innloggede brukere henter en personlig QR-kode direkte fra tilbudet. Bruksgrenser, utløp, tilgang og engangsinnløsning håndheves fortsatt i databasen.
 
-Alle nye uthentinger krever seier i spillet som serveren velger tilfeldig: Memory, tre på rad, Bygg burgeren, Skyvepuslespill eller Ost på rømmen, med lik sannsynlighet. Valget beholdes når runden gjenåpnes eller spilleren prøver igjen. Bedriften har ikke et valg for å skru spill av eller på. Ved tap og uavgjort kan spilleren prøve igjen uten kostnad. Allerede utstedte QR-koder og påbegynte tre på rad-runder beholdes.
-
-Det er ingen betaling for spill, tilfeldige premier, tidsbasert poengkrav eller
-krav til reaksjonshastighet. Tilbud, rabatt og vilkår vises før spill. Ved tilbud med kapasitet
-reserverer en påbegynt runde én plass i opptil én time, begrenset av tilbudets
-sluttid. En pause/suspensjon eller endring av tilbudets grenser kan fortsatt gjøre
-uthenting utilgjengelig. Spillet har ingen kort nedtelling eller krav til
-reaksjonshastighet. En runde som er startet, hentes igjen når samme bruker åpner
-spillet på nytt, også etter sideoppdatering. Ingen omtrekking før runden er brukt
-eller utløpt. Eksisterende gyldig QR-kode åpnes uten ny runde.
-
-Spilltilstanden ligger i privat `deal_game_sessions`, uten klientens direkte
-lese-/skrivetilgang.
-`start_deal_game` og `play_deal_game` kontrollerer bruker, tilbud, utløp, lovlige
-handlinger og revisjonsnummer. En trigger på `deal_redemptions` krever en
-vunnet, ubrukt runde for alle nye QR-koder. Den eksisterende
-`claim_deal`/`redeem_deal`-flyten beholder grenser, låsing og engangsbruk.
-Serverkontrollen hindrer å hoppe direkte til «fullført» eller QR; den er ikke
-bevis på at et menneske fysisk har trykket, og kan ikke alene stoppe automatiserte
-klienter som sender en lovlig sekvens av handlinger.
-
-Sessioner slettes ved kontosletting eller sletting av tilbudet. Ved regelmessig
-vedlikehold kan prosjekteier også rydde eldre historikk i SQL Editor, for eksempel
-`delete from public.deal_game_sessions where expires_at < now() - interval '7 days';`.
-Dette påvirker ikke QR-koder som allerede er utstedt.
-
-### Krav om seier
-
-Kjør `supabase/upgrade-tic-tac-toe-win.sql` én gang etter forrige spilloppgradering. Serveren krever X som vinner før nye QR-koder utstedes. Tap og uavgjort kan startes på nytt i samme reservasjon uten å forlenge utløpstiden. Utstedte QR-koder beholdes.
-
-### Smartere motstander og tenkepause
-
-Kjør `supabase/upgrade-tic-tac-toe-strategy.sql` én gang etter seier-oppgraderingen. Datamaskinen prioriterer egen seier, blokkering av X, sentrum, hjørner og kanter. Den er ikke en uslåelig minimax-motstander. Appen viser eget X med en gang og venter minst 650 ms før den viser serverens svar. Serveren validerer fortsatt begge trekk atomisk; nye trykk sperres mens svaret vises.
-
-### Spillhjørnet på Min side
-
-Velg blant de fem spillene under Spillhjørnet, og trykk «Spill for moro skyld», også uten innlogging. Spillet kjører lokalt og krever ingen databaseoppgradering. Det bruker ingen tilbud, reservasjoner eller QR-koder, og seire her kan ikke brukes til å hente rabatt. Ny runde og lukking avbryter ventende datamaskintrekk.
-
-
-### Memory
-
-Memory har et 4 × 4-brett med åtte par. Seks feil avslutter runden; nytt forsøk blander de 16 kortene på nytt. I spillhjørnet blandes kortene lokalt med Fisher–Yates. Rabattspillet blander og lagrer kortene på serveren, som bare sender synlige og matchede kort til klienten. Nye trekk, feilgrensen og seier kontrolleres med bruker, låsing og revisjonsnummer. Nytt forsøk beholder reservasjonens opprinnelige utløp og spilltype. Alle åtte par må finnes med færre enn seks feil før QR-koden kan hentes.
-
-
-### Bygg burgeren og Skyvepuslespill
-
-Bygg burgeren gir en tilfeldig bestilling med seks lag: bunn, fire ingredienser i blandet rekkefølge og topp. Legg til lagene i bestillingens rekkefølge. Tre feil avslutter runden; nytt forsøk lager en ny bestilling uten å forlenge reservasjonen. Lagene animeres ned på tallerkenen.
-
-Skyvepuslespillet har åtte nummererte brikker og ett tomt felt på et 3 × 3-brett. Bare nabobrikker kan flyttes. Brettet blandes gjennom 32 lovlige trekk uten direkte tilbakeskritt og starter aldri ferdig løst. Alle brett kan derfor løses. Målet er 1–8 i rekkefølge med tomt felt nederst til høyre, uten tids- eller trekkgrense. Brikkene glir animert mellom rutene. Begge spill følger redusert bevegelse og kan også spilles lokalt uten rabatt.
-
-Serveren kontrollerer ingrediensrekkefølge, feil, lovlige flytt og sluttstilling før rabatt. Spillene trekkes likt for nye reservasjoner; eksisterende runder og QR-koder beholdes.
-
-
-### Ost på rømmen
-
-Utakt-nivået er tilgjengelig i spillhjørnet og blant rabattspillene. Runden varer omtrent 66 sekunder ved 116 BPM. To demonstrasjoner viser rytmen. Fang minst 14 av 17 oster, med høyst fem feiltrykk. Lyden starter bare etter et trykk; nettleseren bruker Web Audio, mens native bruker Expo Audio. Runden avbrytes når appen går i bakgrunnen eller spillet lukkes. Hodetelefoner med forsinkelse kan påvirke presisjonen.
-
-Kjør `supabase/upgrade-cheese-rhythm.sql` én gang etter forrige oppgradering. Serveren beregner poeng fra rapporterte trykktidspunkter, avviser for tidlig innsending og kontrollerer samme tilgang, utløp og engangs-QR som de andre spillene. Se [kilde og tekniske begrensninger](docs/sources/utakt.md).
+For eksisterende database: kjør hele `supabase/upgrade-remove-games.sql` én gang. Den fjerner spillkravet, spillfunksjoner og gamle spillrunder, og beholder kontoer, tilbud og QR-koder. Ikke kjør setup.sql på en eksisterende database. Tidligere spillmigrasjoner beholdes som versjonshistorikk; nye databaser kjører også fjerningsmigrasjonen til slutt.

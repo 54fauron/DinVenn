@@ -726,7 +726,7 @@ function DealForm({
           </div>
           <p className="muted">
             {t(
-              "Kunden får ett av fem tilfeldige spill og må vinne før QR-koden hentes. Kunden kan prøve igjen ved tap.",
+              "Kunden henter en personlig QR-kode som bedriften løser inn én gang.",
             )}
           </p>
           <label>

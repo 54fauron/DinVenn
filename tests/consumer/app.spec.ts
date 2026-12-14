@@ -246,7 +246,7 @@ test("gavebeskrivelse og bedriftens kode vises med unik QR ved uthenting", async
     page.getByText("Gratis mineralvann når du kjøper lunsj", { exact: true }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Spill og hent venneprisen", exact: true })
+    .getByRole("button", { name: "Hent vennepris", exact: true })
     .click();
   await expect(page.getByText("LUNSJVENN", { exact: true })).toBeVisible();
   await expect(
@@ -460,98 +460,11 @@ test("Min side lagrer profil, teller aktive koder og redigerer egne anmeldelser"
   });
 });
 
-test("spillhjørnet fungerer uten konto og bruker ingen rabatt", async ({
-  page,
-}) => {
-  const rpcCalls: string[] = [];
-  page.on("request", (request) => {
-    if (request.url().includes("/rpc/")) rpcCalls.push(request.url());
-  });
+test("Min side inneholder ikke spill", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("tab", { name: "Meg", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Spill for moro skyld", exact: true })
-    .click();
-  await expect(
-    page.getByText("Tre på rad", { exact: true }).first(),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Rute 1", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Rute 1: X", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Din Venn tenker …", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Rute 5: O", exact: true }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Ny runde", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Rute 1", exact: true }),
-  ).toBeEnabled();
-  await page.getByRole("button", { name: "Rute 1", exact: true }).click();
-  await page.getByRole("button", { name: "Lukk spillet", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Spill for moro skyld", exact: true })
-    .click();
-  await expect(
-    page.getByRole("button", { name: "Rute 5: O", exact: true }),
-  ).toHaveCount(0);
-  await page.getByRole("button", { name: "Lukk spillet", exact: true }).click();
-  expect(rpcCalls).toEqual([]);
-});
-
-test("Memory kan velges i spillhjørnet uten innlogging", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("tab", { name: "Meg", exact: true }).click();
-  await page.getByRole("button", { name: "Memory", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Spill for moro skyld", exact: true })
-    .click();
-  await expect(
-    page.getByRole("button", { name: /^Snu kort \d+$/ }),
-  ).toHaveCount(16);
-  await page.getByRole("button", { name: "Snu kort 1", exact: true }).click();
-  await expect(page.getByRole("button", { name: /^Kort 1:/ })).toBeVisible();
-  await page.getByRole("button", { name: "Ny runde", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: /^Snu kort \d+$/ }),
-  ).toHaveCount(16);
-  await page.getByRole("button", { name: "Lukk spillet", exact: true }).click();
+  await expect(page.getByText("Spillhjørnet", { exact: true })).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Spill for moro skyld", exact: true }),
-  ).toBeVisible();
+  ).toHaveCount(0);
 });
-
-for (const game of ["Bygg burgeren", "Skyvepuslespill"])
-  test(`fritt spill: ${game}`, async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("tab", { name: "Meg", exact: true }).click();
-    await page.getByRole("button", { name: game, exact: true }).click();
-    await page
-      .getByRole("button", { name: "Spill for moro skyld", exact: true })
-      .click();
-    if (game === "Bygg burgeren") {
-      await page
-        .getByRole("button", { name: "Legg til Burgerbunn", exact: true })
-        .click();
-      await expect(page.getByText("1 / 6 lag", { exact: true })).toBeVisible();
-    } else {
-      await expect(
-        page.getByRole("button", { name: /^Flytt brikke \d$/ }),
-      ).toHaveCount(8);
-      await page
-        .getByRole("button", { name: /^Flytt brikke \d$/ })
-        .and(page.locator(':not([disabled]):not([aria-disabled="true"])'))
-        .first()
-        .click();
-      await expect(page.getByText("1 trekk", { exact: true })).toBeVisible();
-    }
-    await page.getByRole("button", { name: "Ny runde", exact: true }).click();
-    await page
-      .getByRole("button", { name: "Lukk spillet", exact: true })
-      .click();
-    await expect(
-      page.getByRole("button", { name: "Spill for moro skyld", exact: true }),
-    ).toBeVisible();
-  });

@@ -1,3 +1,5 @@
+Oppdatert 14. desember 2026: Spillene og lagrede spillrunder er fjernet med `upgrade-remove-games.sql`. Utkastene beskriver nå direkte uthenting.
+
 # Klargjøring av personvern, vilkår og kontakt
 
 Status 4. desember 2026: Kontaktsiden er klar til publisering. Personvernerklæring og vilkår er utkast. Dette er ikke en bekreftelse på at alle organisatoriske og juridiske krav er oppfylt.
@@ -48,7 +50,6 @@ Supabase og Cloudflare publiserer databehandleravtaler som knyttes til deres tje
 Utkastet beskriver formål og foreslåtte grunnlag. Daglig leder må fastsette frister og sørge for at de faktisk følges før teksten blir en endelig erklæring. En SQL-funksjon som kan rydde data, beviser ikke at en jobb er planlagt i produksjon.
 
 - Konto/favoritter: bestem når inaktive kontoer skal vurderes og hvordan brukeren varsles.
-- Spillrunder: vurder kort frist etter utløp, for eksempel syv dager. Ikke slett fortsatt gyldige reservasjoner.
 - Innløsningshistorikk: behold det som er nødvendig for tilbudsgrenser og dokumenterte tvister. Sletting mens et tilbud fortsatt gjelder kan bryte `max_per_user`/`max_redemptions`; løs dette før en generell ryddejobb lages.
 - Anmeldelser: brukeren kan slette egne. Avklar klager/moderering og eventuelle begrunnede unntak.
 - Bedriftenes endringslogg, bilder og offentlige kontaktopplysninger: velg nødvendige frister. Loggen kan inneholde eldre verdier og overleve sletting av en bedrift.

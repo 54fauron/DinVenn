@@ -1,7 +1,7 @@
 // Public information only. Never put keys or private addresses here.
 export const legalConfig = {
   status: "draft" as "draft" | "published",
-  version: "2026-12-04",
+  version: "2026-12-14",
   operatorDescription: "DinVenn (ungdomsbedrift)",
   legalName: "", // Confirm the registered name before publishing the policies.
   organisationNumber: "",

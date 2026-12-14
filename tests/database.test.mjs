@@ -33,7 +33,8 @@ test("Pilotens migrasjoner og tilgangsregler i PostgreSQL (PGlite, mock av Supab
           !x.includes("000017_") &&
           !x.includes("000018_") &&
           !x.includes("000019_") &&
-          !x.includes("000020_"),
+          !x.includes("000020_") &&
+          !x.includes("000021_"),
       )
       .sort()) {
       let sql = await readFile(`supabase/migrations/${name}`, "utf8");
@@ -1849,8 +1850,15 @@ test("Pilotens migrasjoner og tilgangsregler i PostgreSQL (PGlite, mock av Supab
             "utf8",
           ),
         );
-        const { cheeseTargets } = await import("../apps/mobile/src/rhythm.ts");
-        const times = cheeseTargets.map((t) => Math.round(t * 1000));
+        const times = [
+          4, 6, 8, 10, 14, 16, 18, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31,
+        ].map((bar) =>
+          Math.round(
+            ((bar * 4 + ([14, 18, 22, 25, 28, 30].includes(bar) ? 2.5 : 2)) *
+              60000) /
+              116,
+          ),
+        );
         let d, g;
         const kinds = new Set();
         for (let i = 0; i < 128; i++) {
@@ -1962,6 +1970,90 @@ test("Pilotens migrasjoner og tilgangsregler i PostgreSQL (PGlite, mock av Supab
         await assert.rejects(
           as("owner", () => query("select redeem_deal($1)", [r.token])),
           /allerede brukt/,
+        );
+      },
+    );
+    await t.test(
+      "spill fjernes og tilbud kan hentes direkte uten å skade QR-koder",
+      async () => {
+        const d = (
+          await as("owner", () =>
+            query(
+              "insert into deals(business_id,title,discount_type,discount_value,status,max_redemptions) values($1,'Uten spill','percent',10,'active',2) returning id",
+              [business.id],
+            ),
+          )
+        )[0];
+        await query(
+          "insert into deal_game_sessions(user_id,deal_id,kind,state,completed_at,expires_at) values($1,$2,'tic_tac_toe',$3,now(),now()+interval '1 hour')",
+          [
+            ids.user,
+            d.id,
+            JSON.stringify({
+              board: ["X", "X", "X", "O", "O", "", "", "", ""],
+              result: "X",
+            }),
+          ],
+        );
+        const old = (
+          await as("user", () => query("select * from claim_deal($1)", [d.id]))
+        )[0];
+        await db.exec(
+          await readFile(
+            "supabase/migrations/20261214000021_remove_games.sql",
+            "utf8",
+          ),
+        );
+        assert.equal(
+          (
+            await query("select to_regclass('public.deal_game_sessions') value")
+          )[0].value,
+          null,
+        );
+        assert.equal(
+          (
+            await query(
+              "select to_regprocedure('public.start_deal_game(uuid)') value",
+            )
+          )[0].value,
+          null,
+        );
+        assert.equal(
+          (
+            await as("user", () =>
+              query("select * from claim_deal($1)", [d.id]),
+            )
+          )[0].token,
+          old.token,
+        );
+        const direct = (
+          await as("other", () => query("select * from claim_deal($1)", [d.id]))
+        )[0];
+        assert.ok(direct.token);
+        assert.notEqual(direct.token, old.token);
+        await as("owner", () =>
+          query("select redeem_deal($1)", [direct.token]),
+        );
+        await assert.rejects(
+          as("owner", () => query("select redeem_deal($1)", [direct.token])),
+          /allerede brukt/,
+        );
+        await assert.rejects(
+          as("other", () => query("select claim_deal($1)", [d.id])),
+          /allerede brukt/,
+        );
+        const limited = (
+          await as("owner", () =>
+            query(
+              "insert into deals(business_id,title,discount_type,discount_value,status,max_redemptions) values($1,'En plass','percent',10,'active',1) returning id",
+              [business.id],
+            ),
+          )
+        )[0];
+        await as("user", () => query("select claim_deal($1)", [limited.id]));
+        await assert.rejects(
+          as("other", () => query("select claim_deal($1)", [limited.id])),
+          /utsolgt/,
         );
       },
     );

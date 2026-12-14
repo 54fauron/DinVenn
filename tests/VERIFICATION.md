@@ -172,3 +172,11 @@ Nye nettlesertester på desktop og mobilvisning dekker automatisk adresseoppslag
 - Kartleggingen omfatter konto, favoritter, anmeldelser, bedriftsdata, koder/spill, lokal lagring, kartleverandører, skolepostkasse og drift. Registrert virksomhetsnavn, eventuell org.nr/adresse, region, leverandørgjennomgang og konkrete sletterutiner er fortsatt ikke bekreftet. Ingen påstand om ferdig juridisk etterlevelse.
 - 71 kjerne-/databasetester og typesjekk bestått. 42 forbruker-nettlesertester bestått (full 66-sekunders rytmeflyt utelatt fordi den ikke ble endret), pluss to nye kontaktlenketester. To portaltester bestått. 17 native regresjonstester bestått ved omkjøring; første samtidige kjøring feilet i en eksisterende karttest. Fire fokuserte juridiske nettlesertester bestod på nytt etter retting av logobanen.
 - Begge produksjonsbygg bestått. Kontaktlayout visuelt kontrollert i mobil mørk modus; etter oppdaget feil logobane bekrefter testene at bildet faktisk lastes. Veiledning og offisielle kilder i docs/legal/klargjoring.md.
+
+
+### 2026-12-14 – spillene fjernet
+
+- Fjernet spillhjørne, alle spillkomponenter, lydfil/-generator og Expo Audio. Tilbud hentes direkte til personlig QR-kode; statusmeldinger og juridiske utkast beskriver nå direkte uthenting.
+- Migrasjon 21 fjerner spilltrigger, spill-RPC-er, spilltabell med gamle runder og requires_game-feltet. Kontoer, tilbud og eksisterende QR-koder beholdes. Tidligere migrasjoner beholdes som versjonshistorikk.
+- 70 kjerne-/databasetester bestått, inkludert oppgradering fra spillversjonen, bevaring av utstedt QR, direkte uthenting, tilbudsgrenser og engangsinnløsning. 22 nettlesertester på mobil og PC samt 17 native regresjonstester bestått. Typesjekk og begge produksjonsbygg bestått.
+- Brukeren bekreftet at upgrade-remove-games.sql ble kjørt med suksess i Supabase. Tester bruker lokale/mocket data; ingen ekte tilbud er hentet.

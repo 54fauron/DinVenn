@@ -68,8 +68,8 @@ export function sections(page, lang, c) {
             "Signing up provides your email address, password and display name. Supabase handles authentication. We store an account reference and profile; home city is optional. Account data lets you sign in, save favourites and use offers. Proposed basis: performance of the service agreement, GDPR Article 6(1)(b). You can browse without an account.",
           ],
           [
-            "Offers and games",
-            "Claiming an offer stores the offer reference, account reference, unique code, issue/expiry time and redemption status. Game rounds store game type, progress, attempts, outcome and expiry so a won round can unlock a code. The rhythm game sends tap times for scoring; its database stores the result rather than raw tap times. Free play in the game corner runs locally. Proposed basis: performance of the service agreement.",
+            "Offers and redemption",
+            "Claiming an offer stores the offer reference, account reference, unique code, issue/expiry time and redemption status. Proposed basis: performance of the service agreement.",
           ],
           [
             "Reviews and public information",
@@ -89,7 +89,7 @@ export function sections(page, lang, c) {
           ],
           [
             "Retention and deletion",
-            "Proposed rules for review: profiles and favourites are kept while needed for your account; reviews remain until you or an administrator remove them; codes, game rounds and business change history are kept only while needed to deliver offers, apply usage limits and handle disputes. Concrete review/deletion periods, backup retention and any legal exceptions must be approved and implemented before publication. The current pilot does not automatically delete an account when you sign out. Account deletion is handled manually on request.",
+            "Proposed rules for review: profiles and favourites are kept while needed for your account; reviews remain until you or an administrator remove them; codes and business change history are kept only while needed to deliver offers, apply usage limits and handle disputes. Concrete review/deletion periods, backup retention and any legal exceptions must be approved and implemented before publication. The current pilot does not automatically delete an account when you sign out. Account deletion is handled manually on request.",
           ],
           [
             "When you contact us",
@@ -114,8 +114,8 @@ export function sections(page, lang, c) {
             "Ved registrering oppgir du e-postadresse, passord og visningsnavn. Supabase håndterer innloggingen. Vi lagrer en kontoreferanse og profil; hjemby er valgfritt. Kontoopplysningene lar deg logge inn, lagre favoritter og bruke tilbud. Foreslått grunnlag: oppfyllelse av avtalen om tjenesten, personvernforordningen artikkel 6 nr. 1 bokstav b. Du kan utforske uten konto.",
           ],
           [
-            "Tilbud og spill",
-            "Når du henter et tilbud, lagres tilbudsreferanse, kontoreferanse, unik kode, utstedelses-/utløpstid og innløsningsstatus. Spillrunder lagrer spilltype, fremdrift, forsøk, resultat og utløp slik at en vunnet runde kan gi en kode. Rytmespillet sender trykktidspunkter til poengberegning; databasen lagrer resultatet fremfor de rå trykktidspunktene. Fritt spill i spillhjørnet kjører lokalt. Foreslått grunnlag: oppfyllelse av avtalen om tjenesten.",
+            "Tilbud og innløsning",
+            "Når du henter et tilbud, lagres tilbudsreferanse, kontoreferanse, unik kode, utstedelses-/utløpstid og innløsningsstatus. Foreslått grunnlag: oppfyllelse av avtalen om tjenesten.",
           ],
           [
             "Anmeldelser og offentlig innhold",
@@ -135,7 +135,7 @@ export function sections(page, lang, c) {
           ],
           [
             "Lagringstid og sletting",
-            "Foreslåtte regler til gjennomgang: Profil og favoritter lagres mens de trengs for kontoen; anmeldelser til du eller administrator fjerner dem; koder, spillrunder og bedriftenes endringshistorikk bare mens det er nødvendig for tilbud, bruksgrenser og tvister. Konkrete kontroll-/slettefrister, sikkerhetskopier og eventuelle lovpålagte unntak må vedtas og settes i drift før publisering. Dagens pilot sletter ikke kontoen automatisk når du logger ut. Kontosletting håndteres manuelt på forespørsel.",
+            "Foreslåtte regler til gjennomgang: Profil og favoritter lagres mens de trengs for kontoen; anmeldelser til du eller administrator fjerner dem; koder og bedriftenes endringshistorikk bare mens det er nødvendig for tilbud, bruksgrenser og tvister. Konkrete kontroll-/slettefrister, sikkerhetskopier og eventuelle lovpålagte unntak må vedtas og settes i drift før publisering. Dagens pilot sletter ikke kontoen automatisk når du logger ut. Kontosletting håndteres manuelt på forespørsel.",
           ],
           [
             "Når du kontakter oss",
@@ -159,11 +159,11 @@ export function sections(page, lang, c) {
           ],
           [
             "Accounts",
-            "Keep your credentials private and use information you are entitled to provide. Do not create extra accounts to bypass offer limits, share personal codes, automate games to obtain offers or misuse the service. Contact us if access is lost. A minor may need a parent/guardian for agreements they cannot enter independently; business and event age restrictions still apply.",
+            "Keep your credentials private and use information you are entitled to provide. Do not create extra accounts to bypass offer limits, share personal codes, misuse the service. Contact us if access is lost. A minor may need a parent/guardian for agreements they cannot enter independently; business and event age restrictions still apply.",
           ],
           [
-            "Offers, games and redemption",
-            "The business publishes the offer and its terms, dates and limits. Read these before playing or claiming. A randomly selected game must be won to obtain a new code. Playing is free and does not change the advertised discount. Availability is limited; a game reservation lasts up to one hour and never beyond the offer expiry. A code has its own expiry and redemption status. A code does not override offer terms or statutory consumer rights. Contact the business first about goods, services or an offer that was not honoured; contact DinVenn about technical faults.",
+            "Offers and redemption",
+            "The business publishes the offer and its terms, dates and limits. Read these before claiming a code. You can claim a personal QR code directly when signed in, subject to availability and usage limits. A code has its own expiry and redemption status. A code does not override offer terms or statutory consumer rights. Contact the business first about goods, services or an offer that was not honoured; contact DinVenn about technical faults.",
           ],
           [
             "Reviews and fair use",
@@ -185,11 +185,11 @@ export function sections(page, lang, c) {
           ],
           [
             "Konto og bruk",
-            "Hold innloggingen din privat, og oppgi informasjon du har rett til å bruke. Ikke lag ekstra kontoer for å omgå tilbudsgrenser, del personlige koder, automatiser spill for å hente tilbud eller misbruk tjenesten. Kontakt oss hvis du mister tilgang. Mindreårige kan trenge foresattes medvirkning for avtaler de ikke selv kan inngå; aldersgrenser hos bedrifter og arrangementer gjelder fortsatt.",
+            "Hold innloggingen din privat, og oppgi informasjon du har rett til å bruke. Ikke lag ekstra kontoer for å omgå tilbudsgrenser, del personlige koder, misbruk tjenesten. Kontakt oss hvis du mister tilgang. Mindreårige kan trenge foresattes medvirkning for avtaler de ikke selv kan inngå; aldersgrenser hos bedrifter og arrangementer gjelder fortsatt.",
           ],
           [
-            "Tilbud, spill og innløsning",
-            "Bedriften publiserer tilbudet med vilkår, datoer og grenser. Les disse før du spiller eller henter kode. Et tilfeldig valgt spill må vinnes for å hente en ny kode. Spill er gratis og endrer ikke den annonserte rabatten. Tilgjengeligheten er begrenset; en spillreservasjon varer opptil én time og aldri lenger enn tilbudet. Koden har egen utløpstid og innløsningsstatus. En kode overstyrer ikke tilbudsvilkår eller lovfestede forbrukerrettigheter. Kontakt bedriften først om varen, tjenesten eller et tilbud som ikke ble godtatt; kontakt DinVenn ved tekniske feil.",
+            "Tilbud og innløsning",
+            "Bedriften publiserer tilbudet med vilkår, datoer og grenser. Les disse før du henter kode. Når du er logget inn, kan du hente en personlig QR-kode direkte, innenfor tilgjengelighet og bruksgrenser. Koden har egen utløpstid og innløsningsstatus. En kode overstyrer ikke tilbudsvilkår eller lovfestede forbrukerrettigheter. Kontakt bedriften først om varen, tjenesten eller et tilbud som ikke ble godtatt; kontakt DinVenn ved tekniske feil.",
           ],
           [
             "Anmeldelser og god oppførsel",
